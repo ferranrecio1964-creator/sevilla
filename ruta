@@ -50,19 +50,19 @@
     }
     .tabs {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       margin: 1rem auto;
       max-width: 640px;
       padding: 0 1rem;
     }
     .tab-btn {
       flex: 1;
-      padding: 0.7rem 0.4rem;
+      padding: 0.65rem 0.3rem;
       border: 1px solid var(--border);
       background: var(--card-bg);
       border-radius: 14px;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--text-muted);
       cursor: pointer;
@@ -116,17 +116,29 @@
       border-left: 3px solid var(--accent);
       font-size: 0.84rem;
     }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 0.75rem;
+    }
     .btn-maps {
       display: inline-block;
-      margin-top: 0.8rem;
       padding: 0.45rem 0.85rem;
       background: var(--maps-btn);
       color: white;
       text-decoration: none;
       border-radius: 8px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
     }
+    .bar-item {
+      padding: 0.65rem 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .bar-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .bar-name { font-weight: 700; color: var(--dark); font-size: 0.95rem; }
+    .bar-meta { font-size: 0.84rem; color: #475569; margin: 0.15rem 0 0.4rem; }
   </style>
 </head>
 <body>
@@ -139,7 +151,8 @@
   <div class="tabs">
     <button class="tab-btn active" onclick="showDay('d31', this)">31 Dic<br><small>Nochevieja</small></button>
     <button class="tab-btn" onclick="showDay('d1', this)">1 Ene<br><small>Año Nuevo</small></button>
-    <button class="tab-btn" onclick="showDay('d2', this)">2 Ene<br><small>Alcázar & Vuelta</small></button>
+    <button class="tab-btn" onclick="showDay('d2', this)">2 Ene<br><small>Alcázar</small></button>
+    <button class="tab-btn" onclick="showDay('bares', this)">Guía Bares<br><small>OWAY Tours</small></button>
   </div>
 
   <div class="container">
@@ -149,13 +162,16 @@
         <summary>
           <div>
             <span class="time-badge">18:00 – 20:00</span>
-            <span class="place-title">Tardevieja en Plaza del Salvador</span>
+            <span class="place-title">Tardevieja: Plaza del Salvador & Bar El Foro</span>
           </div>
           <span>▼</span>
         </summary>
         <div class="content-body">
-          <p>Ambiente clásico sevillano de despedida de año, luces navideñas por las calles Sierpes y Tetuán y primeras cañas.</p>
-          <a href="https://www.google.com/maps/search/?api=1&query=Plaza+del+Salvador+Sevilla" target="_blank" class="btn-maps">📍 Google Maps</a>
+          <p>Ambiente clásico sevillano de despedida de año, luces navideñas por el centro y parada en <strong>Bar El Foro</strong> (C/ José Gestoso, 11, esq. Arguijo).</p>
+          <div class="btn-group">
+            <a href="https://www.google.com/maps/search/?api=1&query=Bar+El+Foro+Calle+Jose+Gestoso+11+Sevilla" target="_blank" class="btn-maps">📍 Bar El Foro</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Plaza+del+Salvador+Sevilla" target="_blank" class="btn-maps">📍 Plaza del Salvador</a>
+          </div>
         </div>
       </details>
 
@@ -163,13 +179,30 @@
         <summary>
           <div>
             <span class="time-badge">20:30 – 22:30</span>
-            <span class="place-title">Tapeo de Nochevieja</span>
+            <span class="place-title">Tapeo de Nochevieja (Lista del guía)</span>
           </div>
           <span>▼</span>
         </summary>
         <div class="content-body">
-          <p>Tapeo previo a las uvas por el centro (El Arenal / Mateos Gago). Muchos locales cierran pronto o piden reserva, así que conviene coger sitio con margen.</p>
-          <a href="https://www.google.com/maps/search/?api=1&query=Calle+Mateos+Gago+Sevilla" target="_blank" class="btn-maps">📍 Google Maps</a>
+          <div class="bar-item">
+            <div class="bar-name">El Perejil (C/ Mateos Gago, 22)</div>
+            <div class="bar-meta">Montaditos de pringá y vino de naranja.</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Taberna+Alvaro+Peregil+Mateos+Gago+Sevilla" target="_blank" class="btn-maps">📍 Google Maps</a>
+          </div>
+          <div class="bar-item">
+            <div class="bar-name">Los Coloniales (C/ García de Vinuesa / Fernández y González, 36)</div>
+            <div class="bar-meta">Manjar blanco, pollo con salsa de almendras y calamares del campo.</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Taberna+Coloniales+Fernandez+y+Gonzalez+Sevilla" target="_blank" class="btn-maps">📍 Google Maps</a>
+          </div>
+          <div class="bar-item">
+            <div class="bar-name">Taberna del Arenal & Uno de las Delicias</div>
+            <div class="bar-meta">Frente a Torre del Oro. Solomillo a la carbonara, salmorejo, tortilla al whisky y pescaíto frito.</div>
+            <div class="btn-group">
+              <a href="https://www.google.com/maps/search/?api=1&query=Taberna+del+Arenal+Almirante+Lobo+Sevilla" target="_blank" class="btn-maps">📍 Taberna del Arenal</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Uno+de+Delicias+Paseo+de+las+Delicias+1+Sevilla" target="_blank" class="btn-maps">📍 Uno de Delicias</a>
+            </div>
+          </div>
+          <div class="tip">💡 En Nochevieja muchos bares cierran cocina pronto; id con margen.</div>
         </div>
       </details>
 
@@ -184,7 +217,7 @@
         <div class="content-body">
           <p>Las 12 uvas frente al Ayuntamiento de Sevilla.</p>
           <div class="tip">💡 Llevad las uvas y la bebida en envase de plástico (no se permite cristal en los controles).</div>
-          <a href="https://www.google.com/maps/search/?api=1&query=Plaza+Nueva+Sevilla" target="_blank" class="btn-maps">📍 Google Maps</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Plaza+Nueva+Sevilla" target="_blank" class="btn-maps" style="margin-top:0.65rem;">📍 Google Maps</a>
         </div>
       </details>
 
@@ -192,13 +225,21 @@
         <summary>
           <div>
             <span class="time-badge">00:30+</span>
-            <span class="place-title">Copeo por Triana (Calle Betis)</span>
+            <span class="place-title">Copeo y flamenco en Triana</span>
           </div>
           <span>▼</span>
         </summary>
         <div class="content-body">
-          <p>Cruce del Puente de Triana hacia la calle Betis para tomar las primeras copas de 2027 con vistas al río y muy cerca del Hotel Zenit.</p>
-          <a href="https://www.google.com/maps/search/?api=1&query=Calle+Betis+Triana+Sevilla" target="_blank" class="btn-maps">📍 Google Maps</a>
+          <div class="bar-item">
+            <div class="bar-name">Lo Nuestro – Flamenco gratuito (C/ Betis, 31A)</div>
+            <div class="bar-meta">Junto al río Guadalquivir en Triana. Horario nocturno, rebujito y muy cerca del Hotel Zenit.</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Lo+Nuestro+Calle+Betis+31A+Sevilla" target="_blank" class="btn-maps">📍 Google Maps</a>
+          </div>
+          <div class="bar-item">
+            <div class="bar-name">GastroTerraza La Fortissima (C/ Argote de Molina, 26)</div>
+            <div class="bar-meta">Alternativa de copa con vistas antes de cruzar a Triana (cerca de la Catedral).</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=GastroTerraza+La+Fortissima+Argote+de+Molina+26+Sevilla" target="_blank" class="btn-maps">📍 Google Maps</a>
+          </div>
         </div>
       </details>
     </div>
@@ -215,7 +256,7 @@
         </summary>
         <div class="content-body">
           <p>Paseo matinal tranquilo de Año Nuevo desde el Hotel Zenit hacia la Plaza de España, Parque de María Luisa, Torre del Oro y centro hacia El Sembrao.</p>
-          <a href="https://www.google.com/maps/search/?api=1&query=Plaza+de+Espana+Sevilla" target="_blank" class="btn-maps">📍 Google Maps</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Plaza+de+Espana+Sevilla" target="_blank" class="btn-maps" style="margin-top:0.65rem;">📍 Google Maps</a>
         </div>
       </details>
 
@@ -228,8 +269,8 @@
           <span>▼</span>
         </summary>
         <div class="content-body">
-          <p>Comida en Calle General Polavieja, 5 (junto a Sierpes y La Campana).</p>
-          <a href="https://www.google.com/maps/search/?api=1&query=El+Sembrao+Sevilla" target="_blank" class="btn-maps">📍 Google Maps</a>
+          <p>Comida reservada en Calle General Polavieja, 5 (junto a Sierpes y La Campana).</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=El+Sembrao+Sevilla" target="_blank" class="btn-maps" style="margin-top:0.65rem;">📍 Google Maps</a>
         </div>
       </details>
 
@@ -243,7 +284,7 @@
         </summary>
         <div class="content-body">
           <p>Pausa para recargar pilas tras la noche y el paseo de la mañana.</p>
-          <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Zenit+Sevilla" target="_blank" class="btn-maps">📍 Google Maps</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Zenit+Sevilla" target="_blank" class="btn-maps" style="margin-top:0.65rem;">📍 Google Maps</a>
         </div>
       </details>
 
@@ -257,7 +298,7 @@
         </summary>
         <div class="content-body">
           <p>Calles auténticas de Triana (San Jacinto, Pureza, Pagés del Corro y entorno de Santa Ana) antes de cenar.</p>
-          <a href="https://www.google.com/maps/search/?api=1&query=Calle+San+Jacinto+Triana+Sevilla" target="_blank" class="btn-maps">📍 Google Maps</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Calle+San+Jacinto+Triana+Sevilla" target="_blank" class="btn-maps" style="margin-top:0.65rem;">📍 Google Maps</a>
         </div>
       </details>
 
@@ -265,13 +306,29 @@
         <summary>
           <div>
             <span class="time-badge">20:30 – 22:30</span>
-            <span class="place-title">Cena de tapeo típico (no de guiris)</span>
+            <span class="place-title">Cena de tapeo típico en Triana</span>
           </div>
           <span>▼</span>
         </summary>
         <div class="content-body">
-          <p>Opciones auténticas al lado de vuestro hotel: Bar Típico (Pagés del Corro, 86), Casa Oliva (San Jacinto, 73) o Bar Triana (Calle Castilla, 73).</p>
-          <a href="https://www.google.com/maps/search/?api=1&query=Bar+Tipico+Pages+del+Corro+Sevilla" target="_blank" class="btn-maps">📍 Google Maps</a>
+          <div class="bar-item">
+            <div class="bar-name">Bar Bistec (Plazuela de Santa Ana / Pelay Correa, 34)</div>
+            <div class="bar-meta">Berenjenas fritas, lagartito y lagrimitas de pollo.</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Bar+Bistec+Pelay+Correa+34+Sevilla" target="_blank" class="btn-maps">📍 Google Maps</a>
+          </div>
+          <div class="bar-item">
+            <div class="bar-name">Bar Las Golondrinas (Pagés del Corro, 76 / Antillano Campos, 26)</div>
+            <div class="bar-meta">Punta de solomillo y bandeja de quesos con mermelada y frutos secos.</div>
+            <div class="btn-group">
+              <a href="https://www.google.com/maps/search/?api=1&query=Las+Golondrinas+Pages+del+Corro+76+Sevilla" target="_blank" class="btn-maps">📍 Pagés del Corro</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Bar+Las+Golondrinas+Antillano+Campos+26+Sevilla" target="_blank" class="btn-maps">📍 Antillano Campos</a>
+            </div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-name">Bar Típico (C/ Pagés del Corro, 86)</div>
+            <div class="bar-meta">Al lado del Hotel Zenit. Tapas de barrio y jereces.</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Bar+Tipico+Pages+del+Corro+86+Sevilla" target="_blank" class="btn-maps">📍 Google Maps</a>
+          </div>
         </div>
       </details>
 
@@ -284,8 +341,12 @@
           <span>▼</span>
         </summary>
         <div class="content-body">
-          <p>Copa con vistas a la Giralda iluminada en La Terraza del EME (C. Alemanes, 27) o A.R.T. Sky Bar (C. Placentines, 37).</p>
-          <a href="https://www.google.com/maps/search/?api=1&query=La+Terraza+del+EME+Sevilla" target="_blank" class="btn-maps">📍 Google Maps</a>
+          <p>Copas con vistas a la Giralda iluminada:</p>
+          <div class="btn-group">
+            <a href="https://www.google.com/maps/search/?api=1&query=GastroTerraza+La+Fortissima+Argote+de+Molina+26+Sevilla" target="_blank" class="btn-maps">📍 La Fortissima</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=La+Terraza+del+EME+Sevilla" target="_blank" class="btn-maps">📍 Terraza del EME</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=A.R.T.+Sky+Bar+Placentines+37+Sevilla" target="_blank" class="btn-maps">📍 A.R.T. Sky Bar</a>
+          </div>
         </div>
       </details>
     </div>
@@ -302,7 +363,7 @@
         </summary>
         <div class="content-body">
           <p>Visita a primera hora al Palacio de Pedro I, Patio de las Doncellas y jardines.</p>
-          <a href="https://www.google.com/maps/search/?api=1&query=Real+Alcazar+de+Sevilla" target="_blank" class="btn-maps">📍 Google Maps</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Real+Alcazar+de+Sevilla" target="_blank" class="btn-maps" style="margin-top:0.65rem;">📍 Google Maps</a>
         </div>
       </details>
 
@@ -310,13 +371,13 @@
         <summary>
           <div>
             <span class="time-badge">11:45 – 14:00</span>
-            <span class="place-title">Barrio de Santa Cruz y Catedral (exterior/interior)</span>
+            <span class="place-title">Barrio de Santa Cruz y Catedral</span>
           </div>
           <span>▼</span>
         </summary>
         <div class="content-body">
           <p>Callejón del Agua, Plaza de Doña Elvira y entorno de la Catedral y Archivo de Indias.</p>
-          <a href="https://www.google.com/maps/search/?api=1&query=Barrio+de+Santa+Cruz+Sevilla" target="_blank" class="btn-maps">📍 Google Maps</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Barrio+de+Santa+Cruz+Sevilla" target="_blank" class="btn-maps" style="margin-top:0.65rem;">📍 Google Maps</a>
         </div>
       </details>
 
@@ -329,7 +390,7 @@
           <span>▼</span>
         </summary>
         <div class="content-body">
-          <p>Último tapeo relajado en el centro o en Triana antes de volver al hotel.</p>
+          <p>Último tapeo en el centro (consulta la pestaña <strong>Guía Bares</strong> para elegir) o en Triana antes de volver al hotel.</p>
         </div>
       </details>
 
@@ -342,7 +403,62 @@
           <span>▼</span>
         </summary>
         <div class="content-body">
-          <p>Recogida en el Hotel Zenit y traslado al aeropuerto (unos 25-30 min en taxi) para llegar con margen al vuelo de las 20:30 h.</p>
+          <p>Recogida en el Hotel Zenit y traslado al aeropuerto (25–30 min en taxi) para llegar con margen al vuelo de las 20:30 h.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- PESTAÑA COMPLETA DE LA LISTA DEL GUÍA -->
+    <div id="bares" class="day-content">
+      <details open>
+        <summary>
+          <div>
+            <span class="time-badge">Casco Antiguo</span>
+            <span class="place-title">Lista completa · OWAY Tours (Antonio)</span>
+          </div>
+          <span>▼</span>
+        </summary>
+        <div class="content-body">
+          <div class="bar-item">
+            <div class="bar-name">Las Lapas (C/ San Gregorio, 6)</div>
+            <div class="bar-meta">Papas aliñás, gildas, ensaladilla, salmorejo, tortilla y solomillo al whisky, pavías, croquetas.</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=BAR+RESTAURANTE+LAS+LAPAS+San+Gregorio+6+Sevilla" target="_blank" class="btn-maps">📍 Google Maps</a>
+          </div>
+          <div class="bar-item">
+            <div class="bar-name">Clan Sibarita's (C/ San Esteban, 17)</div>
+            <div class="bar-meta">Vinos, quesos, chacinas, ostras y tapas originales (junto a Casa de Pilatos).</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Clan+Sibarita's+San+Esteban+17+Sevilla" target="_blank" class="btn-maps">📍 Google Maps</a>
+          </div>
+          <div class="bar-item">
+            <div class="bar-name">Taberna Los Terceros (Pl. Los Terceros, 11)</div>
+            <div class="bar-meta">Flamenquín, tortilla de patatas al whisky y solomillo al whisky (al lado de las Setas).</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Taberna+Los+Terceros+Sevilla" target="_blank" class="btn-maps">📍 Google Maps</a>
+          </div>
+          <div class="bar-item">
+            <div class="bar-name">Bar Santa Marta (Pl. Fernando de Herrera, 2)</div>
+            <div class="bar-meta">Flamenquín gigante y tortilla de patatas (cerca de las Setas).</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Cafe+Santa+Marta+Bar+Sevilla" target="_blank" class="btn-maps">📍 Google Maps</a>
+          </div>
+          <div class="bar-item">
+            <div class="bar-name">Espacio Eslava (C/ Eslava, 3)</div>
+            <div class="bar-meta">Costillas a la miel, solomillo al cabrales, croquetas y puro de Bécquer (San Lorenzo).</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Espacio+Eslava+Sevilla" target="_blank" class="btn-maps">📍 Google Maps</a>
+          </div>
+          <div class="bar-item">
+            <div class="bar-name">Casa Ricardo (C/ Hernán Cortés)</div>
+            <div class="bar-meta">Las croquetas mejor valoradas de la ciudad (detrás de San Lorenzo).</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Casa+Ricardo+Calle+Hernan+Cortes+Sevilla" target="_blank" class="btn-maps">📍 Google Maps</a>
+          </div>
+          <div class="bar-item">
+            <div class="bar-name">Taberna Águilas (C/ Águilas, 10)</div>
+            <div class="bar-meta">Opciones sin gluten: burrito ibérico, pollo tikka masala, salmorejo, chacinas y quesos.</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Taberna+Aguilas+10+Sevilla" target="_blank" class="btn-maps">📍 Google Maps</a>
+          </div>
+          <div class="bar-item">
+            <div class="bar-name">Taberna Coloniales (Pl. Cristo de Burgos, 19)</div>
+            <div class="bar-meta">Manjar blanco, pollo con salsa de almendras y calamares del campo.</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Taberna+Coloniales+Plaza+Cristo+de+Burgos+19+Sevilla" target="_blank" class="btn-maps">📍 Google Maps</a>
+          </div>
         </div>
       </details>
     </div>
